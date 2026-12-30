@@ -48,6 +48,8 @@ footer a{color:#c9a14a}
 @media (min-width:900px) and (orientation:landscape){.beam{width:640px;height:1600px;--s0:82deg;--peak:-6deg;--rest:48deg;--swing:30deg}.beam.l{left:calc(50% - 740px)}.beam.r{right:calc(50% - 740px)}}
 @media (max-width:600px){.tag{font-size:12px;letter-spacing:.26em;gap:10px 14px}.mail{font-size:13px}footer{font-size:10px}.beam{width:360px}.beam.l{left:-170px}.beam.r{right:-170px}}
 @media (prefers-reduced-motion:reduce){.shine{animation:none;display:none}.beam{animation:none}}
+.v3{position:absolute;left:-7.937%;top:-6.002%;width:113.158%;height:88.235%;pointer-events:none;display:none;z-index:2}
+.lw.gl3d .v3{display:block}.lw.gl3d .logo{clip-path:inset(72% 0 0 0)}.lw.gl3d .shine{animation:none;transform:translateX(-130%) skewX(-18deg);opacity:.8}
 </style>
 </head>
 <body>
@@ -56,7 +58,7 @@ footer a{color:#c9a14a}
 <div class="grooves" aria-hidden="true"></div>
 <div aria-hidden="true" style="height:4px"></div>
 <div class="center">
-<div class="lw"><h1 class="logo" style="margin:0"><img src="as-logo-gold.png" alt="Alta Sierra – Est. 1986" width="760" height="510"><span class="shine" aria-hidden="true"></span></h1><span class="tm" aria-hidden="true">™</span></div>
+<div class="lw"><h1 class="logo" style="margin:0"><img src="as-logo-gold.png" alt="Alta Sierra – Est. 1986" width="760" height="510"><span class="shine" aria-hidden="true"></span></h1><span class="tm" aria-hidden="true">™</span><canvas class="v3" aria-hidden="true"></canvas></div>
 <p class="tag"><span>PUBLISHING</span><span class="dot" aria-hidden="true">·</span><span>PRODUCTION</span><span class="dot" aria-hidden="true">·</span><span>MANAGEMENT</span></p>
 <div class="rule" aria-hidden="true"></div>
 <div class="contact"><a class="mail" href="mailto:info@altasierrasrl.com">info@altasierrasrl.com</a><button class="copy" type="button" title="Copy address" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg></button><span class="copied" role="status" aria-live="polite">COPIED</span></div>
@@ -71,5 +73,47 @@ function done(){c.classList.add('ok');setTimeout(function(){c.classList.remove('
 function fallback(){var t=document.createElement('textarea');t.value=a;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(t)}
 b.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(a).then(done,fallback)}else{fallback()}})})();
 </script>
-</body>
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {toCreasedNormals,mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const lw=document.querySelector('.lw'),cv=lw.querySelector('.v3');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ALTEZZA=450; // altezza del riquadro in unità del logo: di fronte, la cresta coincide con quella del logo originale
+const PUNTI=[[432.0,516.0],[520.0,396.0],[566.0,462.0],[640.0,274.0],[716.0,462.0],[768.0,392.0],[838.0,524.0],[866.0,512.0],[768.0,342.0],[720.0,410.0],[640.0,226.0],[560.0,420.0],[520.0,352.0],[423.95,489.48],[423.92,489.44],[422.73,488.38],[421.46,487.37],[420.11,486.44],[418.69,485.58],[417.19,484.79],[415.62,484.07],[413.99,483.43],[412.29,482.87],[410.54,482.39],[408.74,481.99],[406.9,481.67],[405.01,481.44],[403.09,481.29],[401.14,481.22],[399.16,481.24],[397.16,481.34],[395.15,481.53],[393.13,481.8],[391.11,482.15],[389.08,482.58],[387.07,483.1],[385.07,483.69],[383.09,484.36],[381.14,485.11],[379.21,485.93],[377.32,486.83],[375.47,487.79],[373.66,488.81],[371.91,489.91],[370.21,491.06],[368.57,492.27],[366.99,493.53],[365.48,494.85],[364.05,496.21],[362.69,497.61],[361.41,499.05],[360.22,500.53],[359.11,502.04],[358.09,503.58],[357.17,505.14],[356.34,506.72],[355.61,508.32],[354.98,509.92],[354.45,511.53],[354.02,513.14],[353.7,514.75],[353.48,516.35],[353.37,517.94],[353.36,519.51],[353.46,521.07],[353.67,522.59],[353.98,524.09],[354.39,525.56],[354.91,526.98],[355.53,528.37],[356.25,529.71],[357.07,531.01],[357.98,532.25],[358.99,533.43],[360.08,534.56],[361.27,535.62],[362.54,536.63],[363.89,537.56],[365.31,538.42],[366.81,539.21],[368.38,539.93],[370.01,540.57],[371.71,541.13],[373.46,541.61],[375.26,542.01],[377.1,542.33],[378.99,542.56],[380.91,542.71],[382.86,542.78],[384.84,542.76],[386.84,542.66],[388.85,542.47],[390.87,542.2],[392.89,541.85],[394.92,541.42],[396.93,540.9],[398.93,540.31],[400.91,539.64],[402.86,538.89],[404.79,538.07],[406.68,537.17],[408.53,536.21],[410.34,535.19],[412.09,534.09],[413.79,532.94],[415.43,531.73],[417.01,530.47],[418.52,529.15],[419.95,527.79],[421.31,526.39],[422.59,524.95],[423.78,523.47],[424.89,521.96],[425.91,520.42],[426.83,518.86],[427.66,517.28],[428.39,515.68],[429.02,514.08],[429.46,512.74]];
+try{
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min((devicePixelRatio||1)*1.5,3));r.toneMapping=THREE.ReinhardToneMapping;r.toneMappingExposure=1.6;r.outputColorSpace=THREE.SRGBColorSpace;
+  const sc=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);
+  const es=new THREE.Scene();es.background=new THREE.Color(0x1a1206);
+  [[0,6,0,14,1,14,2.2],[-7,1,3,1,8,5,1.6],[7,2,-2,1,6,6,1.2],[0,-3,7,10,1,1,.6],[0,2,-8,8,5,1,.9]].forEach(p=>{const m=new THREE.Mesh(new THREE.BoxGeometry(p[3],p[4],p[5]),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffcf78).multiplyScalar(p[6])}));m.position.set(p[0],p[1],p[2]);m.lookAt(0,0,0);es.add(m);});
+  sc.environment=pm.fromScene(es,0.04).texture;
+  const cam=new THREE.PerspectiveCamera(16,1,1,8000);
+  const forma=new THREE.Shape(PUNTI.map(p=>new THREE.Vector2(p[0],-p[1])));
+  let geo=new THREE.ExtrudeGeometry(forma,{depth:23,bevelEnabled:true,bevelThickness:6,bevelSize:3.5,bevelOffset:-3.5,bevelSegments:8});
+  geo.center();
+  {const sub=gr=>{const o=new THREE.BufferGeometry();for(const k of ['position','normal']){const at=geo.getAttribute(k);o.setAttribute(k,new THREE.BufferAttribute(at.array.slice(gr.start*3,(gr.start+gr.count)*3),3));}return o;};
+   const caps=sub(geo.groups[0]);caps.computeVertexNormals();const sides=toCreasedNormals(sub(geo.groups[1]),Math.PI/4);geo=mergeGeometries([caps,sides]);}
+  const spess=new THREE.Box3().setFromBufferAttribute(geo.getAttribute('position')).max.z;
+  const mat=new THREE.MeshPhysicalMaterial({color:0xd8a948,metalness:1,roughness:.3,clearcoat:.15,clearcoatRoughness:.3,envMapIntensity:1.1,side:THREE.DoubleSide});
+  const g=new THREE.Group();g.add(new THREE.Mesh(geo,mat));sc.add(g);
+  const luce=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);sc.add(l);};
+  luce(0xffd690,1.8,-400,600,900);luce(0xfff1cf,1.4,700,-200,-300);luce(0xffd88a,1,0,100,1200);
+  let mx=0,my=0,tx=0,ty=0;const v=new THREE.Vector3();
+  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;
+    cam.position.set(0,0,ALTEZZA/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)))+spess);cam.lookAt(0,0,0);cam.updateProjectionMatrix();if(still)posa(0);}
+  const t0=performance.now(),sh=lw.querySelector('.shine');
+  function posa(t){
+    g.rotation.y=(still?-.25:Math.sin(t*.5)*.42)+mx*.5;g.rotation.x=(still?.08:Math.sin(t*.37)*.1)+my*.35;
+    if(!still){const u=Math.max(-1,Math.min(1,(g.rotation.y+.12)/.16));sh.style.transform='translateX('+(-130+(u+1)*180)+'%) skewX(-18deg)';}
+    // la nota non deve mai scendere sul nome: se la rotazione la porta troppo in basso, il logo si alza di quel tanto
+    g.position.y=0;g.updateMatrixWorld();let giu=0;for(const z of [-spess,spess]){v.set(-226,-158.4,z).applyMatrix4(g.matrixWorld);giu=Math.min(giu,v.y*cam.position.z/(cam.position.z-v.z));}
+    g.position.y=Math.max(0,-giu-178);
+    r.render(sc,cam);}
+  function frame(now){mx+=(tx-mx)*.05;my+=(ty-my)*.05;posa(window.__t??(now-t0)/1000);requestAnimationFrame(frame);}
+  lw.classList.add('gl3d');new ResizeObserver(size).observe(cv);size();
+  if(!still)requestAnimationFrame(frame);
+}catch(e){lw.classList.remove('gl3d');console.log('3D non disponibile',e);}
+</script></body>
 </html>
